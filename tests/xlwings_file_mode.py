@@ -34,6 +34,13 @@ def main(out):
         ["--action", "Full pipeline", "--target", "", "--list", "B=" + os.path.join(LISTS, "cancers_fig3d_7.txt"),
          "--list", "C=" + os.path.join(out, "vars_rt.txt")],
         ["--action", "Colorize", "--target", "SM~3"],
+        ["--action", "Full pipeline", "--target", "", "--set", "maxdate=", "--param", "Matrix name=EXA",
+         "--list", "A=" + os.path.join(LISTS, "kinase_inhibitors_50.txt"),
+         "--list", "B=" + os.path.join(LISTS, "pancreatic_chemo_backbones.txt"),
+         "--list", "C=" + os.path.join(LISTS, "pancreatic_term.txt")],
+        ["--action", "Full pipeline", "--target", "", "--set", "maxdate=", "--param", "Matrix name=EXB",
+         "--list", "B=" + os.path.join(LISTS, "pancreatic_term.txt"),
+         "--list", "C=" + os.path.join(LISTS, "pancreatic_strategies.txt")],
     ]
     with open(os.path.join(out, "vars_rt.txt"), "w") as fh:
         fh.write("radiotherapy\n")

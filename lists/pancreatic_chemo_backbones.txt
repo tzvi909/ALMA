@@ -1,0 +1,8 @@
+Gemcitabine
+Paclitaxel
+Oxaliplatin
+Irinotecan
+Fluorouracil
+Capecitabine
+Cisplatin
+Docetaxel

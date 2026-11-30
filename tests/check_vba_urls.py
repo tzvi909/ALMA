@@ -1,5 +1,8 @@
 """Fetch the esearch URLs built by the VBA code (EsearchUrl, captured by
-lo_vba_harness.py) and check PubMed returns the same counts as the Python client."""
+lo_vba_harness.py) and check PubMed returns the same counts as the Python client.
+
+The Python side is fetched live into a fresh cache next to the JSON file (never from results/pubmed_cache.sqlite):
+queries without a date limit change as PubMed grows, so a cached count would drift from the live VBA answer."""
 import json
 import os
 import sys
@@ -12,7 +15,8 @@ sys.path.insert(0, ROOT)
 from alma.pubmed import PubMed  # noqa: E402
 
 
-def main(path, cache):
+def main(path, cache=None):
+    cache = cache or os.path.join(os.path.dirname(os.path.abspath(path)), "urlcheck_cache.sqlite")
     ok = True
     for case in json.load(open(path)):
         r = requests.get(case["url"], timeout=60)
@@ -28,4 +32,4 @@ def main(path, cache):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "results", "pubmed_cache.sqlite")))
+    sys.exit(main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None))

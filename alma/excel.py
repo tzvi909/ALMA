@@ -22,6 +22,14 @@ HDR_ROW = 8          # 0-based row of the matrix header (row 9 in Excel)
 RED, YELLOW, GREEN = "#F8696B", "#FFEB84", "#63BE7B"
 
 
+def header_size(labels, base_width):
+    """(column width, header row height) so long labels (e.g. PubMed expressions) stay readable."""
+    longest = max([len(str(x)) for x in labels] + [0])
+    width = base_width if longest <= 30 else 24
+    lines = -(-longest // max(1, int(width * 0.9)))
+    return width, max(45, min(250, 15 * lines))
+
+
 def sheet_name(name, used):
     base = re.sub(r"[\[\]:*?/\\']", "_", name)[:31] or "Sheet"
     s, i = base, 2
@@ -87,8 +95,9 @@ class AlmaWorkbook:
         hi = 1.0 if m.kind == "normalized" else None
         self._scale(ws, HDR_ROW + 1, 1, HDR_ROW + len(m.rows), len(m.cols), hi=hi)
         ws.set_column(0, 0, max(14, min(45, max([len(str(r)) for r in m.rows] + [10]))))
-        ws.set_column(1, len(m.cols), 11)
-        ws.set_row(HDR_ROW, 45)
+        width, height = header_size(m.cols, 11)
+        ws.set_column(1, len(m.cols), width)
+        ws.set_row(HDR_ROW, height)
         ws.freeze_panes(HDR_ROW + 1, 1)
         self._log(sn, m.kind, m.name, m.parent, m.note, "%d x %d" % m.nop.shape)
         return sn
@@ -118,8 +127,9 @@ class AlmaWorkbook:
                 ws.write_number(r0 + 2 + i, 3 + 2 * j, int(c.triple.at[r, col]), self.f_num)
         self._scale(ws, r0 + 1, 1, r0 + 1 + len(m.rows), 1 + 2 * len(m.cols))
         ws.set_column(0, 0, max(14, min(45, max([len(str(r)) for r in m.rows] + [10]))))
-        ws.set_column(1, 1 + 2 * len(m.cols), 10)
-        ws.set_row(r0, 45)
+        width, height = header_size(list(m.cols) + [c.var], 10)
+        ws.set_column(1, 1 + 2 * len(m.cols), width)
+        ws.set_row(r0, height)
         ws.freeze_panes(r0 + 2, 2)
         self._log(sn, "comparison", c.name, m.name, c.var, "%d x %d" % c.triple.shape)
         return sn

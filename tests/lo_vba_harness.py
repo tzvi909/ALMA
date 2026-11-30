@@ -25,7 +25,10 @@ URL_CASES = [("(gefitinib) AND (Head and neck cancer)", "edat", SNAPSHOT),
              ("treating Head and neck cancer with EGFR inhibitor combined with radiotherapy", "edat", SNAPSHOT),
              ("(osimertinib) AND (lung cancer) AND (2019[dp])", "edat", SNAPSHOT),
              ("(HIPEC) AND (ovarian cancer) AND (Italy[ad])", "", ""),
-             ("(5-Fu) AND (Hepatitis c) AND (Sj\u00f6gren)", "", "")]
+             ("(5-Fu) AND (Hepatitis c) AND (Sj\u00f6gren)", "", ""),
+             ("(Gemcitabine) AND (\"carcinoma, pancreatic ductal\"[mh] OR \"pancreatic ductal adenocarcinoma\"[tiab] OR PDAC[tiab])", "", ""),
+             ("(Erlotinib) AND (nanoparticle) AND (\"pancreatic cancer\"[tiab] OR \"pancreatic adenocarcinoma\"[tiab])", "", ""),
+             ("(Sunitinib) AND (irreversible electroporation) AND (\"pancreatic cancer\"[tiab] OR PDAC[tiab])", "", "")]
 
 
 def prop(name, value):
@@ -85,6 +88,14 @@ class Book:
             sh.getCellByPosition(col, r).setString("")
         for i, v in enumerate(items):
             sh.getCellByPosition(col, 1 + i).setString(v)
+
+    def set_param(self, label, value):
+        sh = self.sheet("Lists")
+        for r in range(40):
+            if sh.getCellByPosition(9, r).String.strip().lower() == label.lower():
+                sh.getCellByPosition(10, r).setString(value)
+                return
+        raise KeyError(label)
 
     def library_list(self, name):
         sh = self.sheet("Library")
@@ -164,6 +175,18 @@ def main():
         b.set_list(2, ["radiotherapy"])
         b.run("pipeline")
         b.run("colorize", "SM~3")
+        print("== example design A: kinase inhibitors x chemotherapy backbones, + pancreatic cancer (no date limit)")
+        b.set_setting("maxdate", "")
+        b.set_param("Matrix name", "EXA")
+        b.set_list(0, b.library_list("kinase_inhibitors_50"))
+        b.set_list(1, b.library_list("pancreatic_chemo_backbones"))
+        b.set_list(2, b.library_list("pancreatic_term"))
+        b.run("pipeline")
+        print("== example design B: kinase inhibitors x pancreatic cancer, + strategies")
+        b.set_param("Matrix name", "EXB")
+        b.set_list(1, b.library_list("pancreatic_term"))
+        b.set_list(2, b.library_list("pancreatic_strategies"))
+        b.run("pipeline")
         print("last status:", b.setting("laststatus"))
         print("ERRORS: %d" % len(b.errors))
         for e in b.errors:

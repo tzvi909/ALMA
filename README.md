@@ -59,36 +59,37 @@ Without Excel the script edits the file directly:
 `python excel/ALMA_xlwings.py excel/ALMA_xlwings.xlsx --action "Full pipeline" [--set maxdate=2020/02/10]`.
 (Microsoft's built-in `=PY()` Python in Excel has no internet access, so it cannot query PubMed.)
 
-## Scanning your own question – example: brain metastases
+## Scanning your own question – example: pancreatic cancer
 
-ALMA needs categorized lists and a hypothesis structure.  For brain metastases two designs work well
-(results of both, run on 28 Oct 2026: `results/brain_metastases_2026-10-28/README.md`):
+ALMA needs categorized lists and a hypothesis structure.  For pancreatic cancer two designs work well
+(results of both, run on 24 Nov 2026: `results/example_pancreatic_2026-11-24/README.md`):
 
-* **A – drug x primary tumour x brain metastases**: rows = drugs (`lists/brain_mets_drugs.txt`),
-  columns = primary tumours (`lists/brain_mets_primaries.txt`), comparison string = brain metastases.
-  Finds drugs studied in a tumour and in brain metastases, but never in brain metastases *of that tumour*
-  (77 such gaps, e.g. nivolumab or trametinib for colorectal-cancer brain metastases, durvalumab for
-  renal-cell-carcinoma brain metastases, palbociclib for lung-cancer brain metastases).
-* **B – drug x brain metastases x strategy**: rows = drugs, column = brain metastases, comparison strings =
-  `lists/brain_mets_strategies.txt` (radiosurgery, whole-brain RT, nanoparticle, intrathecal, focused
-  ultrasound).  37 gaps, e.g. gefitinib-, sorafenib- or pembrolizumab-nanoparticles, temozolomide +
-  focused ultrasound.
+* **A – agent x chemotherapy backbone x pancreatic cancer**: rows = the 50 kinase inhibitors
+  (`lists/kinase_inhibitors_50.txt`), columns = 8 chemotherapies (`lists/pancreatic_chemo_backbones.txt`),
+  comparison string = pancreatic cancer.  Finds combinations never published for pancreatic cancer although the
+  agent and the chemotherapy are known together and each is known in pancreatic cancer (67 such gaps, e.g.
+  imatinib + fluorouracil or + cisplatin, trametinib + cisplatin, axitinib + docetaxel).
+* **B – agent x pancreatic cancer x strategy**: rows = the 50 kinase inhibitors, column = pancreatic cancer,
+  comparison strings = `lists/pancreatic_strategies.txt` (radiotherapy, nanoparticle, immunotherapy, irreversible
+  electroporation, photodynamic therapy).  45 gaps, e.g. everolimus + immunotherapy, lapatinib + radiotherapy or
+  nanoparticles, palbociclib + radiotherapy.
 
-Write brain metastases as a precise PubMed expression (`lists/brain_mets_term.txt`):
-`"brain metastases"[tiab] OR "brain metastasis"[tiab] OR Brain Neoplasms/secondary[mh]`.
-The plain words are mapped by PubMed to *all* brain tumours (temozolomide + "brain metastases" = 6,837
-hits, mostly glioma; with the expression: 315).  Any PubMed syntax is allowed inside one list cell.
+Write the disease as a precise PubMed expression (`lists/pancreatic_term.txt`):
+`"carcinoma, pancreatic ductal"[mh] OR "pancreatic ductal adenocarcinoma"[tiab] OR "pancreatic adenocarcinoma"[tiab]
+OR "pancreatic cancer"[tiab] OR PDAC[tiab]`.  The plain words are mapped by PubMed to *all* pancreatic neoplasms,
+including neuroendocrine tumours (169,456 papers against 83,569; sunitinib + pancreatic cancer 479 with the plain
+words, 73 with the expression; everolimus 566 vs 59).  Any PubMed syntax is allowed inside one list cell.
 
-* **Python**: the two commands at the end of `results/brain_metastases_2026-10-28/README.md`
+* **Python**: the two commands at the end of `results/example_pancreatic_2026-11-24/README.md`
   (`--csv` also writes the ranking and the novel list as CSV).
-* **Excel (VBA or xlwings)**: on the Lists sheet paste the drugs into column A and the primary tumours into
-  column B, and the brain-metastases expression into C2 (design A) – or the expression into B2 and the
+* **Excel (VBA or xlwings)**: on the Lists sheet paste the agents into column A and the chemotherapies into
+  column B, and the pancreatic-cancer expression into C2 (design A) – or the expression into B2 and the
   strategies into column C (design B).  All these lists are on the Library sheet.  Then **Full pipeline**
   (VBA button, or Action + Run main).  Results: `SM_NRF` (ranking) and `SM_novel` (filtered list).
   The workbooks' caches already hold these counts, so the example runs instantly.
 * Thresholds (ALMA sheet / `--high --med --novel-max --pair-min`) decide what counts as "known": raise
   them for well-studied fields, lower them for niche ones.  Treat the output as literature gaps to review
-  (biology, CNS penetration, the single existing paper), not as validated ideas.
+  (biology, the single existing paper, other reasons a combination was not tried), not as validated ideas.
 
 ## Method (as in the paper)
 

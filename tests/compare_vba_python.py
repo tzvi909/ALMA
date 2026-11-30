@@ -64,6 +64,27 @@ def same_table(v, p, cols):
     return True, "%d rows identical" % len(v)
 
 
+def check_example(vba_dir):
+    """Recompute the two pancreatic-cancer example designs with alma.core from the cache and compare with the sheets."""
+    from alma.pubmed import PubMed
+    pm = PubMed(os.path.join(ROOT, "results", "pubmed_cache.sqlite"), offline=True, verbose=False)
+    L = lambda n: [x.strip() for x in open(os.path.join(ROOT, "lists", n + ".txt"), encoding="utf-8") if x.strip()]  # noqa: E731
+    cols = ["rank", "hypothesis", "row", "col", "var", "NOP", "NOP_LR", "NOP_THR", "NOP_TVR", "NOP_HR", "NOP_VR",
+            "N", "LR", "TVR", "THR", "VR", "HR"]
+    out = []
+    for tag, rows, colitems, variables in (
+            ("EXA", L("kinase_inhibitors_50"), L("pancreatic_chemo_backbones"), L("pancreatic_term")),
+            ("EXB", L("kinase_inhibitors_50"), L("pancreatic_term"), L("pancreatic_strategies"))):
+        M = core.search_matrix(pm, rows, colitems, tag)
+        N = core.rank(pd.concat([core.nrf(core.comparison(pm, M, v), 20, 5) for v in variables], ignore_index=True))
+        out.append((tag + " matrix", *same_matrix(matrix_from_sheet(sheet(os.path.join(vba_dir, tag + ".csv"))), M.nop)))
+        out.append((tag + " NRF ranking", *same_table(table_from_sheet(sheet(os.path.join(vba_dir, tag + "_NRF.csv"))), N, cols)))
+        nov = N.loc[core.novel_and_reasonable(N, 1, 10).index]
+        out.append((tag + " novel list", *same_table(table_from_sheet(sheet(os.path.join(vba_dir, tag + "_novel.csv"))),
+                                                     nov, ["hypothesis", "NOP", "NOP_LR", "NOP_THR", "NOP_TVR"])))
+    return out
+
+
 def main(vba_dir, py_dir):
     V = lambda n: sheet(os.path.join(vba_dir, n + ".csv"))  # noqa: E731
     P = lambda n, **kw: pd.read_csv(os.path.join(py_dir, n + ".csv"), **kw)  # noqa: E731
@@ -96,6 +117,8 @@ def main(vba_dir, py_dir):
                                                        P("Fig2c_KIs_x_8cancers_norm_rows_clusters", index_col=0))))
     checks.append(("Fig 3d NRF ranking", *same_table(table_from_sheet(V("SM~3_NRF")),
                                                      P("fig3d_nrf_methods_default"), nrf_cols)))
+    if os.path.exists(os.path.join(vba_dir, "EXA.csv")):
+        checks += check_example(vba_dir)
     st = sheet(os.path.join(vba_dir, "SelfTest.csv"))
     fails = [r[0] for r in st[2:] if len(r) > 3 and r[3] == "FAIL"]
     checks.append(("self-test sheet", not fails, "failed: %s" % fails if fails else "all passed (online test skipped)"))

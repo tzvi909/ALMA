@@ -1,0 +1,46 @@
+hypothesis,papers (all 3),agent+PDAC,agent+strategy,strategy+PDAC
+Everolimus + immunotherapy for pancreatic cancer,0,59,509,4743
+Lapatinib + radiotherapy for pancreatic cancer,0,49,219,5435
+Lapatinib + nanoparticle for pancreatic cancer,0,49,80,1881
+Palbociclib + radiotherapy for pancreatic cancer,0,38,125,5435
+Axitinib + radiotherapy for pancreatic cancer,0,31,71,5435
+Axitinib + nanoparticle for pancreatic cancer,0,31,32,1881
+Crizotinib + nanoparticle for pancreatic cancer,0,27,24,1881
+Everolimus + nanoparticle for pancreatic cancer,1,59,59,1881
+Imatinib + nanoparticle for pancreatic cancer,1,58,147,1881
+Palbociclib + nanoparticle for pancreatic cancer,1,38,38,1881
+Ruxolitinib + radiotherapy for pancreatic cancer,1,30,45,5435
+Afatinib + nanoparticle for pancreatic cancer,1,40,22,1881
+Sorafenib + photodynamic therapy for pancreatic cancer,0,113,59,294
+Erlotinib + photodynamic therapy for pancreatic cancer,0,637,38,294
+Gefitinib + photodynamic therapy for pancreatic cancer,0,89,20,294
+Sirolimus + photodynamic therapy for pancreatic cancer,1,104,28,294
+Trametinib + nanoparticle for pancreatic cancer,1,131,19,1881
+Sirolimus + irreversible electroporation for pancreatic cancer,0,104,17,390
+Lapatinib + photodynamic therapy for pancreatic cancer,0,49,12,294
+Imatinib + photodynamic therapy for pancreatic cancer,0,58,12,294
+Sorafenib + irreversible electroporation for pancreatic cancer,0,113,11,390
+Sunitinib + photodynamic therapy for pancreatic cancer,0,73,10,294
+Osimertinib + nanoparticle for pancreatic cancer,0,15,38,1881
+Ibrutinib + nanoparticle for pancreatic cancer,0,13,38,1881
+Entrectinib + radiotherapy for pancreatic cancer,0,12,34,5435
+Vemurafenib + immunotherapy for pancreatic cancer,0,12,413,4743
+Pazopanib + radiotherapy for pancreatic cancer,0,10,195,5435
+Pazopanib + immunotherapy for pancreatic cancer,0,10,270,4743
+Larotrectinib + radiotherapy for pancreatic cancer,1,18,30,5435
+Dabrafenib + radiotherapy for pancreatic cancer,1,17,154,5435
+Dabrafenib + immunotherapy for pancreatic cancer,1,17,412,4743
+Nintedanib + radiotherapy for pancreatic cancer,1,16,28,5435
+Nintedanib + nanoparticle for pancreatic cancer,1,16,62,1881
+Osimertinib + radiotherapy for pancreatic cancer,1,15,245,5435
+Temsirolimus + radiotherapy for pancreatic cancer,1,15,83,5435
+Lenvatinib + nanoparticle for pancreatic cancer,1,15,71,1881
+Osimertinib + immunotherapy for pancreatic cancer,1,15,257,4743
+Temsirolimus + immunotherapy for pancreatic cancer,1,15,162,4743
+Vemurafenib + radiotherapy for pancreatic cancer,1,12,154,5435
+Pazopanib + nanoparticle for pancreatic cancer,1,10,20,1881
+Cabozantinib + nanoparticle for pancreatic cancer,0,19,19,1881
+Cobimetinib + radiotherapy for pancreatic cancer,0,16,15,5435
+Temsirolimus + nanoparticle for pancreatic cancer,0,15,19,1881
+Dabrafenib + nanoparticle for pancreatic cancer,0,17,14,1881
+Vemurafenib + nanoparticle for pancreatic cancer,0,12,18,1881
